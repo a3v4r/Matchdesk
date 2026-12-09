@@ -1,6 +1,6 @@
 # Matchdesk
 
-[English](README.md) | **Русский**
+[English](README.md) | **Русский** · [Сайт](https://a3v4r.github.io/Matchdesk/) · [Wiki](https://github.com/a3v4r/Matchdesk/wiki/Главная)
 
 Панель для турниров CS2 в локальной сети. Всё живёт на одном ПК: сервер CS2 и его плагины, серверы матчей, сайт скинов для игроков и ИИ-агент. Судьи управляют этим из браузера с ноутбука или телефона.
 
@@ -135,9 +135,11 @@ npm run exe        # dist\Matchdesk.exe (нужен Node.js 25.5+)
 | `skins-site/` | сайт скинов, Node без зависимостей |
 | `launcher/main.cjs` | запускалка внутри `Matchdesk.exe` |
 | `scripts/` | сборка standalone и exe |
+| `site/` | сайт проекта на GitHub Pages, обычный HTML |
+| `wiki/` | страницы GitHub Wiki на русском и английском |
 | `docs/STATE.md` | текущее состояние проекта и находки для следующих сессий |
 
-Релиз собирает GitHub Actions при каждом пуше в `main`: версия берётся из `package.json`, в релиз уходят `Matchdesk.exe` и `matchdesk-<версия>-app.zip`.
+Релиз собирает GitHub Actions при каждом пуше в `main`: версия берётся из `package.json`, в релиз уходят `Matchdesk.exe` и `matchdesk-<версия>-app.zip`. Изменения только в `site/`, `wiki/` или `docs/` релиз не собирают: `site/` уходит на GitHub Pages, `wiki/` - на вкладку Wiki.
 
 Стек: Next.js 15, React 18, Tailwind CSS, Radix UI, Lucide. RCON и A2S написаны без внешних библиотек, данные хранятся в JSON-файлах.
 
