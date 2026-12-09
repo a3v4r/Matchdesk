@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Matchdesk - CS2 LAN tournament panel</title>
+<meta name="description" content="Matchdesk: a panel for CS2 tournaments on a local network. CS2 servers, plugins, matches, skins website and an AI agent on one PC. Панель для турниров CS2 в локальной сети.">
+<meta property="og:title" content="Matchdesk">
+<meta property="og:description" content="A panel for CS2 tournaments on a local network. One exe, one PC.">
+<meta property="og:image" content="https://a3v4r.github.io/Matchdesk/screenshots/overview.png">
+<meta name="theme-color" content="#0f1729">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<script>
+  // Before first paint: no flash of the other language.
+  (function () {
+    var q = new URLSearchParams(location.search).get('lang');
+    var saved = null;
+    try { saved = localStorage.getItem('matchdesk-site-lang'); } catch (e) {}
+    var lang = q || saved || ((navigator.language || '').toLowerCase().indexOf('ru') === 0 ? 'ru' : 'en');
+    document.documentElement.lang = lang === 'en' ? 'en' : 'ru';
+  })();
+</script>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap top-row">
+    <a class="brand" href="#">
+      <img src="icon.svg" alt="" width="28" height="28">
+      <span>Matchdesk</span>
+    </a>
+    <nav class="nav">
+      <a href="#features"><span data-l="ru">Возможности</span><span data-l="en">Features</span></a>
+      <a href="#install"><span data-l="ru">Установка</span><span data-l="en">Install</span></a>
+      <a class="wiki-link" href="https://github.com/a3v4r/Matchdesk/wiki">Wiki</a>
+      <a href="https://github.com/a3v4r/Matchdesk">GitHub</a>
+    </nav>
+    <div class="lang" role="group" aria-label="Language">
+      <button type="button" data-set-lang="ru">RU</button>
+      <button type="button" data-set-lang="en">EN</button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="hero wrap">
+    <p class="eyebrow">
+      <span data-l="ru">CS2 · локальная сеть · Windows</span>
+      <span data-l="en">CS2 · local network · Windows</span>
+    </p>
+    <h1>
+      <span data-l="ru">Панель для турниров CS2 в&nbsp;локальной сети</span>
+      <span data-l="en">A panel for CS2 tournaments on a&nbsp;local network</span>
+    </h1>
+    <p class="lead">
+      <span data-l="ru">Всё живёт на одном ПК: сервер CS2 и его плагины, серверы матчей, сайт скинов для игроков и ИИ-агент. Судьи управляют этим из браузера с ноутбука или телефона.</span>
+      <span data-l="en">Everything lives on one PC: the CS2 server and its plugins, the match servers, the skins website for players and an AI agent. Referees run it from a browser on a laptop or phone.</span>
+    </p>
+    <div class="actions">
+      <a class="btn primary" href="https://github.com/a3v4r/Matchdesk/releases/latest/download/Matchdesk.exe">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M5 21h14"/></svg>
+        <span data-l="ru">Скачать Matchdesk.exe</span>
+        <span data-l="en">Download Matchdesk.exe</span>
+      </a>
+      <a class="btn wiki-link" href="https://github.com/a3v4r/Matchdesk/wiki">
+        <span data-l="ru">Документация</span>
+        <span data-l="en">Documentation</span>
+      </a>
+    </div>
+    <p class="meta">
+      <span id="version"></span>
+      <span data-l="ru">Windows 10 и 11, 85 ГБ под сервер CS2. Ничего устанавливать не нужно.</span>
+      <span data-l="en">Windows 10 and 11, 85 GB for the CS2 server. Nothing to install.</span>
+    </p>
+    <figure class="shot hero-shot">
+      <img src="screenshots/overview.png" width="1440" height="900" alt="Matchdesk overview">
+    </figure>
+  </section>
+
+  <section id="features" class="wrap section">
+    <h2>
+      <span data-l="ru">Что умеет</span>
+      <span data-l="en">Features</span>
+    </h2>
+    <div class="grid">
+      <article class="card">
+        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="7" rx="2"/><rect x="3" y="13" width="18" height="7" rx="2"/><path d="M7 7.5h.01M7 16.5h.01"/></svg>
+        <h3><span data-l="ru">Серверы CS2</span><span data-l="en">CS2 servers</span></h3>
+        <ul>
+          <li data-l="ru">Ставит выделенный сервер CS2 с нуля и обновляет его одной кнопкой.</li>
+          <li data-l="en">Installs a CS2 dedicated server from scratch and updates it with one button.</li>
+          <li data-l="ru">Создаёт серверы: порты, карта или Workshop, режим, слоты, GOTV, GSLT.</li>
+          <li data-l="en">Creates servers: ports, map or Workshop, game mode, slots, GOTV, GSLT.</li>
+          <li data-l="ru">Запускает <code>cs2.exe</code> без окон консоли и поднимает упавший сервер.</li>
+          <li data-l="en">Runs <code>cs2.exe</code> without console windows and brings a crashed server back up.</li>
+        </ul>
+      </article>
+      <article class="card">
+        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6v4a2 2 0 1 0 0 4v4h-4a2 2 0 1 1-4 0H3V9h4a2 2 0 1 0 0-4V3h2z"/></svg>
+        <h3><span data-l="ru">Плагины</span><span data-l="en">Plugins</span></h3>
+        <ul>
+          <li data-l="ru">Metamod, CounterStrikeSharp, MatchZy и WeaponPaints в один клик.</li>
+          <li data-l="en">Metamod, CounterStrikeSharp, MatchZy and WeaponPaints in one click.</li>
+          <li data-l="ru">Автообновление раз в 3 часа, ставит, когда серверы остановлены.</li>
+          <li data-l="en">Auto update every 3 hours, installed while no server is running.</li>
+          <li data-l="ru">Откат на прошлую версию и предупреждения после обновлений CS2.</li>
+          <li data-l="en">Rollback to the previous version and warnings after CS2 updates.</li>
+        </ul>
+      </article>
+      <article class="card">
+        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4zM7 6H4v1a3 3 0 0 0 3 3M17 6h3v1a3 3 0 0 1-3 3"/></svg>
+        <h3><span data-l="ru">Матчи</span><span data-l="en">Matches</span></h3>
+        <ul>
+          <li data-l="ru">Конфиг MatchZy BO1-BO5 с вето и составами уходит на сервер в один клик.</li>
+          <li data-l="en">A MatchZy BO1-BO5 config with veto and rosters goes to the server in one click.</li>
+          <li data-l="ru">Счёт, статистика игроков, лента убийств, таймер раунда.</li>
+          <li data-l="en">Score, player stats, kill feed, round timer.</li>
+          <li data-l="ru">Пауза, ножевой раунд и откат к началу любого раунда.</li>
+          <li data-l="en">Pause, knife round and restore to the start of any round.</li>
+        </ul>
+      </article>
+      <article class="card">
+        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.5a3.5 3.5 0 0 1 0 7M18.5 14.5A6.5 6.5 0 0 1 21.5 20"/></svg>
+        <h3><span data-l="ru">Игроки и чат</span><span data-l="en">Players and chat</span></h3>
+        <ul>
+          <li data-l="ru">Игроки онлайн с пингом, кик и общий бан-лист на все серверы.</li>
+          <li data-l="en">Online players with ping, kick and one ban list for all servers.</li>
+          <li data-l="ru">История чата с поиском, автосообщения и шаблоны.</li>
+          <li data-l="en">Chat history with search, timed messages and templates.</li>
+          <li data-l="ru">Библиотека команд: название, тег, флаг, состав по SteamID.</li>
+          <li data-l="en">Team library: name, tag, flag, roster by SteamID.</li>
+        </ul>
+      </article>
+      <article class="card">
+        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18c1.2 0 1.8-.9 1.8-1.8 0-1.2-1-1.6-1-2.6 0-1 .8-1.6 1.8-1.6H17a4 4 0 0 0 4-4C21 6.6 17 3 12 3z"/><circle cx="7.5" cy="11" r="1"/><circle cx="10" cy="7" r="1"/><circle cx="15" cy="7.5" r="1"/></svg>
+        <h3><span data-l="ru">Сайт скинов</span><span data-l="en">Skins website</span></h3>
+        <ul>
+          <li data-l="ru">Игрок пишет <code>!site</code> и попадает в свой профиль без логина.</li>
+          <li data-l="en">A player types <code>!site</code> and lands in their profile with no login.</li>
+          <li data-l="ru">Скины, ножи, перчатки, наклейки, брелоки, музыка и значки, для T и CT.</li>
+          <li data-l="en">Skins, knives, gloves, stickers, keychains, music kits and pins, for T and CT.</li>
+          <li data-l="ru">Изменения сразу в игре, картинки хранятся на ПК с панелью.</li>
+          <li data-l="en">Changes apply in game at once, pictures are stored on the panel PC.</li>
+        </ul>
+      </article>
+      <article class="card">
+        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="8" width="16" height="12" rx="3"/><path d="M12 8V4M9 14h.01M15 14h.01M2 13v3M22 13v3"/></svg>
+        <h3><span data-l="ru">ИИ-агент</span><span data-l="en">AI agent</span></h3>
+        <ul>
+          <li data-l="ru">«Откати 1 раунд», «Установи плагины, создай сервер и запусти его».</li>
+          <li data-l="en">"Restore 1 round", "Install plugins, create a server and start it".</li>
+          <li data-l="ru">Сам читает серверы, матч, чат и логи; изменения только после «Выполнить».</li>
+          <li data-l="en">Reads servers, the match, chat and logs; changes run only after "Run".</li>
+          <li data-l="ru">OpenRouter, DeepSeek или локальная Ollama.</li>
+          <li data-l="en">OpenRouter, DeepSeek or a local Ollama.</li>
+        </ul>
+      </article>
+    </div>
+  </section>
+
+  <section class="wrap section">
+    <h2>
+      <span data-l="ru">Как это выглядит</span>
+      <span data-l="en">What it looks like</span>
+    </h2>
+    <div class="gallery">
+      <a class="shot" href="screenshots/agent.png">
+        <img src="screenshots/agent.png" width="1440" height="900" loading="lazy" alt="Agent">
+        <span class="cap"><span data-l="ru">Агент</span><span data-l="en">Agent</span></span>
+      </a>
+      <a class="shot" href="screenshots/plugins.png">
+        <img src="screenshots/plugins.png" width="1440" height="900" loading="lazy" alt="Plugins">
+        <span class="cap"><span data-l="ru">Плагины</span><span data-l="en">Plugins</span></span>
+      </a>
+      <a class="shot" href="screenshots/match-setup.png">
+        <img src="screenshots/match-setup.png" width="1440" height="900" loading="lazy" alt="Match setup">
+        <span class="cap"><span data-l="ru">Запуск матча</span><span data-l="en">Match setup</span></span>
+      </a>
+    </div>
+  </section>
+
+  <section id="install" class="wrap section">
+    <h2>
+      <span data-l="ru">Установка</span>
+      <span data-l="en">Install</span>
+    </h2>
+    <ol class="steps">
+      <li>
+        <h3><span data-l="ru">Скачайте</span><span data-l="en">Download</span></h3>
+        <p data-l="ru"><a href="https://github.com/a3v4r/Matchdesk/releases/latest/download/Matchdesk.exe"><code>Matchdesk.exe</code></a> и положите в постоянную папку, например <code>C:\Matchdesk</code>.</p>
+        <p data-l="en"><a href="https://github.com/a3v4r/Matchdesk/releases/latest/download/Matchdesk.exe"><code>Matchdesk.exe</code></a> and put it in a permanent folder, for example <code>C:\Matchdesk</code>.</p>
+      </li>
+      <li>
+        <h3><span data-l="ru">Запустите</span><span data-l="en">Run it</span></h3>
+        <p data-l="ru">Exe распакует панель, создаст пароль <code>admin</code> и предложит Visual C++ и правила брандмауэра. Окно не закрывайте.</p>
+        <p data-l="en">The exe unpacks the panel, creates the <code>admin</code> password and offers Visual C++ and firewall rules. Keep the window open.</p>
+      </li>
+      <li>
+        <h3><span data-l="ru">Откройте панель</span><span data-l="en">Open the panel</span></h3>
+        <p data-l="ru"><code>http://&lt;IP этого ПК&gt;:3000</code> с любого устройства в той же сети, вход как <code>admin</code>.</p>
+        <p data-l="en"><code>http://&lt;this PC's IP&gt;:3000</code> from any device on the same network, sign in as <code>admin</code>.</p>
+      </li>
+      <li>
+        <h3><span data-l="ru">Поставьте CS2 и плагины</span><span data-l="en">Install CS2 and plugins</span></h3>
+        <p data-l="ru">«Серверы» → «Установить CS2», «Настройки» → «Плагины», потом «Создать сервер». Или одной фразой агенту.</p>
+        <p data-l="en">"Servers" → "Install CS2", "Settings" → "Plugins", then "Create Server". Or one sentence to the agent.</p>
+      </li>
+    </ol>
+    <p class="more">
+      <a class="wiki-page" data-ru="Установка" data-en="Installation" href="https://github.com/a3v4r/Matchdesk/wiki">
+        <span data-l="ru">Подробно в wiki →</span>
+        <span data-l="en">Step by step in the wiki →</span>
+      </a>
+    </p>
+  </section>
+
+  <section class="wrap section">
+    <h2>
+      <span data-l="ru">Плагины-форки под LAN</span>
+      <span data-l="en">Plugin forks for LAN</span>
+    </h2>
+    <div class="grid two">
+      <a class="card link-card" href="https://github.com/a3v4r/MatchZy-Patched">
+        <h3>MatchZy-Patched</h3>
+        <p data-l="ru">MatchZy, который работает на Windows-серверах: демо и бэкапы раундов, откат раунда и в матчах без конфига, турнирные настройки по умолчанию.</p>
+        <p data-l="en">MatchZy that works on Windows servers: demos and round backups, round restore in matches without a config too, tournament defaults.</p>
+      </a>
+      <a class="card link-card" href="https://github.com/a3v4r/cs2-WeaponPaints-sqlite">
+        <h3>cs2-WeaponPaints-sqlite</h3>
+        <p data-l="ru">WeaponPaints на SQLite: без MySQL и веб-хостинга, экранное меню с картинками, сайт скинов без логина.</p>
+        <p data-l="en">WeaponPaints on SQLite: no MySQL or web host, an on-screen menu with pictures, a skins website with no login.</p>
+      </a>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-row">
+    <span data-l="ru">Разработано командой Aevarx.</span>
+    <span data-l="en">Made by the Aevarx team.</span>
+    <span class="foot-links">
+      <a href="https://github.com/a3v4r/Matchdesk/releases">Releases</a>
+      <a class="wiki-link" href="https://github.com/a3v4r/Matchdesk/wiki">Wiki</a>
+      <a href="https://github.com/a3v4r/Matchdesk">GitHub</a>
+    </span>
+  </div>
+</footer>
+
+<script src="site.js"></script>
+</body>
+</html>
