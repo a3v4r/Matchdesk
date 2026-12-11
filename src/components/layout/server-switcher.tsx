@@ -5,7 +5,6 @@ import { ChevronDown, Server, Check } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import type { ServerProfile } from '@/lib/db';
 import { useT } from '@/lib/i18n';
-import { getFlagEmoji } from './sidebar';
 
 interface ServerSwitcherProps {
   servers: ServerProfile[];
@@ -76,14 +75,10 @@ export function ServerSwitcher({ servers, activeServerId, onSelect, className }:
   );
 }
 
-export function Badge({ server, large }: { server?: ServerProfile; large?: boolean }) {
+export function Badge({ large }: { server?: ServerProfile; large?: boolean }) {
   return (
     <span className={cn('shrink-0 rounded-lg bg-white/5 flex items-center justify-center', large ? 'w-11 h-11 rounded-xl' : 'w-6 h-6')}>
-      {server?.country_code ? (
-        <span className={large ? 'text-xl leading-none' : 'text-sm leading-none'}>{getFlagEmoji(server.country_code)}</span>
-      ) : (
-        <Server size={large ? 20 : 14} className="text-muted-foreground" />
-      )}
+      <Server size={large ? 20 : 14} className="text-muted-foreground" />
     </span>
   );
 }

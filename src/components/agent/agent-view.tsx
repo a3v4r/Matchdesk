@@ -299,14 +299,17 @@ function AgentSettings({ config, onSaved }: { config: Config; onSaved: (c: Confi
   const { t } = useT()
   const [baseUrl, setBaseUrl] = React.useState(config.baseUrl)
   const [apiKey, setApiKey] = React.useState('')
+  // Ollama needs no key: the stored one is dropped on save ('-' tells the server to clear it)
+  const [dropKey, setDropKey] = React.useState(false)
   const [model, setModel] = React.useState(config.model)
   const [models, setModels] = React.useState<Model[]>([])
   const [busy, setBusy] = React.useState(false)
   const [error, setError] = React.useState('')
 
   const save = async () => {
-    const c = await api<Config>('/api/agent', { method: 'PUT', body: { baseUrl, apiKey, model } })
+    const c = await api<Config>('/api/agent', { method: 'PUT', body: { baseUrl, apiKey: dropKey && !apiKey ? '-' : apiKey, model } })
     setApiKey('')
+    setDropKey(false)
     return c
   }
 
@@ -325,7 +328,7 @@ function AgentSettings({ config, onSaved }: { config: Config; onSaved: (c: Confi
         {PRESETS.map((p) => (
           <button
             key={p.id}
-            onClick={() => { setBaseUrl(p.url); if (p.model) setModel(p.model); if (p.id === 'ollama') setApiKey('-'); setModels([]) }}
+            onClick={() => { setBaseUrl(p.url); if (p.model) setModel(p.model); setDropKey(p.id === 'ollama'); setApiKey(''); setModels([]) }}
             className={cn('px-3 py-1.5 rounded-xl text-xs font-bold border', preset?.id === p.id ? 'border-primary/40 text-primary bg-primary/10' : 'border-gray-800 text-gray-400 hover:text-white')}
           >
             {p.name}
@@ -338,8 +341,8 @@ function AgentSettings({ config, onSaved }: { config: Config; onSaved: (c: Confi
           <input className={field} value={baseUrl} onChange={(e) => setBaseUrl(e.target.value)} placeholder="https://openrouter.ai/api/v1" />
         </label>
         <label className="block">
-          <span className="block text-xs text-gray-500 mb-1">{t('Ключ API', 'API key')}{config.hasKey && <span className="text-green-500"> · {t('сохранён', 'saved')}</span>}</span>
-          <input className={field} type="password" autoComplete="off" value={apiKey} onChange={(e) => setApiKey(e.target.value)} placeholder={config.hasKey ? t('не менять', 'keep') : 'sk-...'} />
+          <span className="block text-xs text-gray-500 mb-1">{t('Ключ API', 'API key')}{config.hasKey && !dropKey && <span className="text-green-500"> · {t('сохранён', 'saved')}</span>}</span>
+          <input className={field} type="password" autoComplete="off" value={apiKey} onChange={(e) => setApiKey(e.target.value)} placeholder={dropKey ? t('не нужен', 'not needed') : config.hasKey ? t('не менять', 'keep') : 'sk-...'} />
         </label>
         <label className="block">
           <span className="block text-xs text-gray-500 mb-1">{t('Модель', 'Model')}</span>
