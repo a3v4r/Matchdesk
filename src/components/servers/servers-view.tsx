@@ -222,7 +222,7 @@ export function ServersView({ servers, canManage, onRefresh, onCreate, onConnect
               <div className="font-semibold text-amber-300">{t('Сервер CS2 не найден на этом ПК', 'CS2 server not found on this PC')}</div>
               <div className="text-amber-200/70 break-all">{t('Панель ищет cs2.exe в папке', 'The panel looks for cs2.exe in')} {inst.cs2Dir}</div>
             </div>
-            <button onClick={() => setUpdateOpen(true)} className="px-4 py-2 rounded-xl bg-amber-500 text-black text-sm font-semibold hover:bg-amber-400 shrink-0">
+            <button onClick={() => setUpdateOpen(true)} className="px-4 py-2 rounded-xl tone-btn tone-amber border text-sm font-semibold shrink-0">
               {t('Установить CS2', 'Install CS2')}
             </button>
             <button onClick={onOpenSettings} className="px-4 py-2 rounded-xl border border-amber-500/40 text-amber-200 text-sm font-semibold hover:bg-amber-500/10 shrink-0">
@@ -356,7 +356,7 @@ function ServerCard({ server, info, status, statusNote, busy, copied, canManage,
         <div className="mt-auto flex items-center gap-2 pt-4 border-t border-gray-800/60">
           {server.managed && canManage && (
             down ? (
-              <button onClick={() => onAction('start')} disabled={!!busy} className={cn(btn, 'flex-1 bg-emerald-500 hover:bg-emerald-600 text-white shadow-lg shadow-emerald-500/20 px-3 py-1 text-xs rounded-lg h-[34px] font-bold')}>
+              <button onClick={() => onAction('start')} disabled={!!busy} className={cn(btn, 'flex-1 tone-btn tone-emerald border px-3 py-1 text-xs rounded-lg h-[34px] font-bold')}>
                 {busy === 'start' ? <Spin /> : <Play className="w-3.5 h-3.5" />}
                 {busy === 'start' ? t('Запуск...', 'Starting...') : t('Запустить', 'Start')}
               </button>

@@ -133,15 +133,15 @@ export function ServerDashboard({ serverInfo, history, onSendCommand, onNavigate
           color={serverInfo.status === 'online' ? 'text-green-500' : 'text-red-500'}
           description={serverInfo.name}
         />
-        <StatCard title={t('Карта', 'Map')} value={serverInfo.map} icon={<MapIcon size={18} />} color="text-orange-500" description={t('Текущая карта сервера', 'Current server map')} />
+        <StatCard title={t('Карта', 'Map')} value={serverInfo.map} icon={<MapIcon size={18} />} color="tone-chip tone-orange" description={t('Текущая карта сервера', 'Current server map')} />
         <StatCard
           title={t('Игроки', 'Players')}
           value={`${serverInfo.players.online} / ${serverInfo.players.max}`}
           icon={<Users size={18} />}
-          color="text-purple-500"
+          color="tone-chip tone-purple"
           description={t(`ботов: ${serverInfo.players.bots}`, `bots: ${serverInfo.players.bots}`)}
         />
-        <StatCard title={t('Пинг', 'Ping')} value={t(`${serverInfo.ping} мс`, `${serverInfo.ping} ms`)} icon={<Wifi size={18} />} color="text-blue-500" description={avgPing === null ? t('Задержка до сервера', 'Latency to the server') : t(`в среднем ${avgPing} мс (по графику)`, `${avgPing} ms on average (chart)`)} />
+        <StatCard title={t('Пинг', 'Ping')} value={t(`${serverInfo.ping} мс`, `${serverInfo.ping} ms`)} icon={<Wifi size={18} />} color="tone-chip tone-blue" description={avgPing === null ? t('Задержка до сервера', 'Latency to the server') : t(`в среднем ${avgPing} мс (по графику)`, `${avgPing} ms on average (chart)`)} />
       </div>
 
       {/* 4 columns only from 1400px, titles and values do not fit narrower */}
@@ -342,11 +342,12 @@ function SectionLabel({ children }: { children: React.ReactNode }) {
 }
 
 // full class names so Tailwind picks them up
+// chip and value colors in globals.css (.tone-chip, .tone-value)
 const CHART_TONES = {
-  blue: { hex: '#3b82f6', chip: 'bg-blue-500/10 text-blue-500 group-hover:bg-blue-500/20', value: 'text-blue-500', border: 'hover:border-blue-500/30', glow: 'bg-blue-500/5 group-hover:bg-blue-500/10' },
-  purple: { hex: '#a855f7', chip: 'bg-purple-500/10 text-purple-500 group-hover:bg-purple-500/20', value: 'text-purple-500', border: 'hover:border-purple-500/30', glow: 'bg-purple-500/5 group-hover:bg-purple-500/10' },
-  emerald: { hex: '#10b981', chip: 'bg-emerald-500/10 text-emerald-500 group-hover:bg-emerald-500/20', value: 'text-emerald-500', border: 'hover:border-emerald-500/30', glow: 'bg-emerald-500/5 group-hover:bg-emerald-500/10' },
-  orange: { hex: '#f97316', chip: 'bg-orange-500/10 text-orange-500 group-hover:bg-orange-500/20', value: 'text-orange-500', border: 'hover:border-orange-500/30', glow: 'bg-orange-500/5 group-hover:bg-orange-500/10' },
+  blue: { hex: '#3b82f6', chip: 'tone-chip tone-blue', value: 'tone-value tone-blue', border: 'hover:border-blue-500/30', glow: 'bg-blue-500/5 group-hover:bg-blue-500/10' },
+  purple: { hex: '#a855f7', chip: 'tone-chip tone-purple', value: 'tone-value tone-purple', border: 'hover:border-purple-500/30', glow: 'bg-purple-500/5 group-hover:bg-purple-500/10' },
+  emerald: { hex: '#10b981', chip: 'tone-chip tone-emerald', value: 'tone-value tone-emerald', border: 'hover:border-emerald-500/30', glow: 'bg-emerald-500/5 group-hover:bg-emerald-500/10' },
+  orange: { hex: '#f97316', chip: 'tone-chip tone-orange', value: 'tone-value tone-orange', border: 'hover:border-orange-500/30', glow: 'bg-orange-500/5 group-hover:bg-orange-500/10' },
 } as const;
 
 // monotone cubic, no overshoot (same as recharts type="monotone")
@@ -495,11 +496,12 @@ function StatCard({ title, value, icon, description, color }: { title: string, v
   );
 }
 
+// colors in globals.css (.tone-btn)
 const ACTION_TONES = {
-  emerald: 'bg-emerald-600 hover:bg-emerald-500 shadow-emerald-900/30 border-transparent',
-  amber: 'bg-amber-500 hover:bg-amber-400 !text-black shadow-amber-900/30 border-transparent',
-  blue: 'bg-primary hover:bg-primary/90 shadow-primary/20 border-transparent',
-  slate: 'bg-white/5 hover:bg-white/10 border-gray-800',
+  emerald: 'tone-btn tone-emerald',
+  amber: 'tone-btn tone-amber',
+  blue: 'tone-btn tone-blue',
+  slate: 'tone-btn tone-slate',
 } as const;
 
 function ActionButton({ label, onClick, icon, tone = 'slate' }: { label: string, onClick?: () => void, icon?: React.ReactNode, tone?: keyof typeof ACTION_TONES }) {
