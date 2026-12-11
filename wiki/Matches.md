@@ -36,7 +36,7 @@ The "Match" section:
 
 Stats appear after the first round if the match was started from the panel.
 
-"Overview" has quick actions: force start, restart match, pause, knife round on/off.
+"Overview" has quick actions: force start, restart match, pause, knife round on/off and warmup on/off. The warmup button shows whether warmup is on (the panel learns it from the server log); starting warmup asks for confirmation, because it interrupts a match in progress.
 
 ## Round restore
 

@@ -43,7 +43,7 @@ All panel servers run from one CS2 install and share one set of plugins.
 - `cs2.exe` runs without a console window. With "Restart on crash" a crashed server comes back up.
 - Servers keep running while the panel restarts or updates.
 - Card statuses: online, starting, stopping, offline, crashed.
-- "Overview" shows status, map, players and ping, charts and quick actions: force start, restart match, pause, knife round and your own command buttons.
+- "Overview" shows status, map, players and ping, charts and quick actions: force start, restart match, pause, knife round, warmup and your own command buttons.
 
 ## External servers
 

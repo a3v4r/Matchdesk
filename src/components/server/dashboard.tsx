@@ -1,7 +1,7 @@
 "use client";
 
 import React from 'react';
-import { Activity, Users, Map as MapIcon, Wifi, Plus, Trash2, Play, Pause, RotateCcw, Radio, Cpu, MemoryStick, Terminal, Trophy, ClipboardList, ChevronRight, Layers, Bell, Clock, Swords } from 'lucide-react';
+import { Activity, Users, Map as MapIcon, Wifi, Plus, Trash2, Play, Pause, RotateCcw, Radio, Cpu, MemoryStick, Terminal, Trophy, ClipboardList, ChevronRight, Layers, Bell, Clock, Swords, Coffee } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { db_helper } from '@/lib/db';
 import { api } from '@/lib/api';
@@ -41,6 +41,7 @@ interface ServerDashboardProps {
     };
     ping: number;
     keywords: string;
+    warmup?: boolean | null;
     status: 'online' | 'offline' | 'loading';
   };
   history: ServerSample[];
@@ -63,6 +64,20 @@ export function ServerDashboard({ serverInfo, history, onSendCommand, onNavigate
     } catch {
       setKnife(null);
     }
+  };
+  // the log reaches the panel a few seconds late: show the pressed state until then
+  const [warmupPressed, setWarmupPressed] = React.useState<{ on: boolean; at: number } | null>(null);
+  const warmup = warmupPressed && Date.now() - warmupPressed.at < 15_000 ? warmupPressed.on : (serverInfo.warmup ?? null);
+  const toggleWarmup = async () => {
+    if (warmup) {
+      await onSendCommand(control.start);
+      setWarmupPressed({ on: false, at: Date.now() });
+      return;
+    }
+    if (!confirm(t('Включить разминку? Если идёт матч, он прервётся.', 'Start warmup? A match in progress is interrupted.'))) return;
+    await onSendCommand('mp_warmup_pausetimer 1');
+    await onSendCommand('mp_warmup_start');
+    setWarmupPressed({ on: true, at: Date.now() });
   };
   // only samples where the server answered
   const pings = history.filter((s) => s.ping > 0).map((s) => s.ping);
@@ -218,6 +233,13 @@ export function ServerDashboard({ serverInfo, history, onSendCommand, onNavigate
               onClick={toggleKnife}
             />
           )}
+
+          <ActionButton
+            label={warmup === null ? t('Разминка вкл/выкл', 'Warmup on/off') : warmup ? t('Разминка: идёт', 'Warmup: on') : t('Разминка: выкл', 'Warmup: off')}
+            icon={<Coffee size={16} />}
+            tone="slate"
+            onClick={() => { toggleWarmup().catch(() => setWarmupPressed(null)); }}
+          />
 
           {customCommands.map(cmd => (
             <div key={cmd.id} className="relative group/btn">
