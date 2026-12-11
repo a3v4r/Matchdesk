@@ -2,6 +2,7 @@ import { NextResponse } from 'next/server';
 import { requireUser } from '@/server/auth';
 import { queryInfo } from '@/server/a2s';
 import { servers } from '@/server/store';
+import { warmupState } from '@/server/warmup';
 
 export const dynamic = 'force-dynamic';
 
@@ -13,7 +14,7 @@ export async function GET(_req: Request, { params }: Params) {
   const server = servers.get(Number((await params).id));
   if (!server) return NextResponse.json({ error: 'Сервер не найден' }, { status: 404 });
   try {
-    return NextResponse.json(await queryInfo(server.host, server.port));
+    return NextResponse.json({ ...(await queryInfo(server.host, server.port)), warmup: warmupState(server.id) });
   } catch (e) {
     return NextResponse.json({ error: (e as Error).message }, { status: 502 });
   }

@@ -6,6 +6,7 @@ import { ingestPlayerLines } from './players';
 import { rconCommand } from './rcon';
 import { eventToken } from './session';
 import { StoredServer } from './store';
+import { ingestWarmupLines } from './warmup';
 
 // CS2 log arrives over HTTP (logaddress_add_http); only say / say_team are kept
 
@@ -71,6 +72,7 @@ const CONSOLE_SAY = /"Console<\d+>" (say) "(.*)"\s*$/;
 export function ingestLog(serverId: number, body: string) {
   const lines = body.split(/\r?\n/);
   ingestPlayerLines(serverId, lines);
+  ingestWarmupLines(serverId, lines);
   const added: ChatMessage[] = [];
   const now = Date.now();
   for (const line of lines) {

@@ -11,10 +11,12 @@ export interface ServerStatus {
   ping: number;
   tags: string[];
   keywords: string;
+  // from the server log; null until the panel has seen a warmup or match start
+  warmup: boolean | null;
 }
 
 export async function fetchServerInfo(serverId: number): Promise<ServerStatus> {
-  const info = await api<{ name: string; map: string; players: number; maxPlayers: number; bots: number; ping: number; keywords: string }>(
+  const info = await api<{ name: string; map: string; players: number; maxPlayers: number; bots: number; ping: number; keywords: string; warmup?: boolean | null }>(
     `/api/servers/${serverId}/info`,
   );
   return {
@@ -28,5 +30,6 @@ export async function fetchServerInfo(serverId: number): Promise<ServerStatus> {
     ping: info.ping,
     tags: info.keywords ? info.keywords.split(',') : [],
     keywords: info.keywords || '',
+    warmup: info.warmup ?? null,
   };
 }
