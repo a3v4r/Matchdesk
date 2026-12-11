@@ -54,3 +54,19 @@
 ::-webkit-scrollbar-thumb:hover {
   background: hsl(var(--accent));
 }
+
+/* Colored action buttons and stat icons: outline, the hue only on the icon.
+   Unlayered on purpose: these selectors outrank text-white / shadow-lg on the same element. */
+.tone-emerald { --h4: 52 211 153; }
+.tone-amber   { --h4: 251 191 36; }
+.tone-blue    { --h4: 96 165 250; }
+.tone-purple  { --h4: 192 132 252; }
+.tone-orange  { --h4: 251 146 60; }
+.tone-slate   { --h4: 148 163 184; }
+
+.tone-btn.tone-btn { color: rgb(226 232 240); background: transparent; border-color: rgb(51 65 85); box-shadow: none; }
+.tone-btn.tone-btn:hover { background: rgb(255 255 255 / .05); border-color: rgb(71 85 105); }
+.tone-btn.tone-btn svg { color: rgb(var(--h4)); }
+
+.tone-chip.tone-chip { color: rgb(var(--h4)); background: transparent; box-shadow: inset 0 0 0 1px rgb(51 65 85); }
+.tone-value.tone-value { color: rgb(241 245 249); }

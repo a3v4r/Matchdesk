@@ -105,10 +105,10 @@ export function VanillaMatch({ onSendCommand, onOpenLibrary }: { onSendCommand: 
           <section className={cn(CARD, 'p-4 sm:p-6 space-y-5')}>
             <CardHeader icon={<Swords size={18} />} title={t('Старт', 'Start')} subtitle={t('нож или сразу в игру', 'knife or straight to the game')} />
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              <button type="button" disabled={busy} onClick={() => run(vanillaSteps.knife(ruleset), t('Идёт ножевой раунд. Когда он закончится, выберите ниже, что выбрал победитель.', 'Knife round is on. When it ends, pick below what the winners chose.'))} className={cn(BTN, 'bg-amber-500 hover:bg-amber-400 text-black shadow-lg shadow-amber-900/30')}>
+              <button type="button" disabled={busy} onClick={() => run(vanillaSteps.knife(ruleset), t('Идёт ножевой раунд. Когда он закончится, выберите ниже, что выбрал победитель.', 'Knife round is on. When it ends, pick below what the winners chose.'))} className={cn(BTN, 'tone-btn tone-amber border')}>
                 <Swords size={16} /> {t('Ножевой раунд', 'Knife round')}
               </button>
-              <button type="button" disabled={busy} onClick={() => run(vanillaSteps.live(ruleset, false), t('Матч начался', 'Match started'))} className={cn(BTN, 'bg-emerald-600 hover:bg-emerald-500 text-white shadow-lg shadow-emerald-900/30')}>
+              <button type="button" disabled={busy} onClick={() => run(vanillaSteps.live(ruleset, false), t('Матч начался', 'Match started'))} className={cn(BTN, 'tone-btn tone-emerald border')}>
                 <Play size={16} /> {t('Сразу в игру', 'Go live now')}
               </button>
             </div>
