@@ -1,6 +1,7 @@
 "use client";
 
 import React from 'react';
+import { createPortal } from 'react-dom';
 import { Check, ChevronDown } from 'lucide-react';
 import { cn } from '@/lib/utils';
 
@@ -22,16 +23,39 @@ interface CustomSelectProps<V extends string | number> {
 export function CustomSelect<V extends string | number>({ options, value, onChange, placeholder, icon, size = 'md', className }: CustomSelectProps<V>) {
   const [open, setOpen] = React.useState(false);
   const ref = React.useRef<HTMLDivElement>(null);
+  const menuRef = React.useRef<HTMLDivElement>(null);
+  const [pos, setPos] = React.useState<React.CSSProperties | null>(null);
   const active = options.find((o) => o.value === value);
+
+  // the menu goes to <body>: cards with overflow-hidden would cut it off
+  const place = React.useCallback(() => {
+    const r = ref.current?.getBoundingClientRect();
+    if (!r) return;
+    const width = Math.max(r.width, 192);
+    const left = Math.max(8, r.right - width);
+    const below = window.innerHeight - r.bottom;
+    const up = below < 280 && r.top > below;
+    setPos(up ? { left, width, bottom: window.innerHeight - r.top + 8 } : { left, width, top: r.bottom + 8 });
+  }, []);
 
   React.useEffect(() => {
     if (!open) return;
-    const close = (e: MouseEvent) => { if (!ref.current?.contains(e.target as Node)) setOpen(false); };
+    place();
+    const inside = (target: EventTarget | null) => ref.current?.contains(target as Node) || menuRef.current?.contains(target as Node);
+    const close = (e: MouseEvent) => { if (!inside(e.target)) setOpen(false); };
     const esc = (e: KeyboardEvent) => { if (e.key === 'Escape') setOpen(false); };
+    const scroll = (e: Event) => { if (!inside(e.target)) setOpen(false); };
     document.addEventListener('mousedown', close);
     document.addEventListener('keydown', esc);
-    return () => { document.removeEventListener('mousedown', close); document.removeEventListener('keydown', esc); };
-  }, [open]);
+    window.addEventListener('scroll', scroll, true);
+    window.addEventListener('resize', place);
+    return () => {
+      document.removeEventListener('mousedown', close);
+      document.removeEventListener('keydown', esc);
+      window.removeEventListener('scroll', scroll, true);
+      window.removeEventListener('resize', place);
+    };
+  }, [open, place]);
 
   return (
     <div ref={ref} className={cn('relative text-left', size === 'sm' && 'h-full', className)}>
@@ -54,8 +78,8 @@ export function CustomSelect<V extends string | number>({ options, value, onChan
         <ChevronDown className={cn('w-4 h-4 text-gray-500 transition-transform shrink-0', open && 'rotate-180')} />
       </button>
 
-      {open && (
-        <div className="absolute z-[100] w-full min-w-[12rem] right-0 mt-2 bg-background border border-gray-800 rounded-xl shadow-2xl overflow-hidden animate-in fade-in zoom-in-95 duration-200 origin-top">
+      {open && pos && createPortal(
+        <div ref={menuRef} style={pos} className="fixed z-[200] bg-background border border-gray-800 rounded-xl shadow-2xl overflow-hidden animate-in fade-in zoom-in-95 duration-200">
           <div className="max-h-64 overflow-y-auto">
             {options.map((o) => (
               <div
@@ -73,7 +97,8 @@ export function CustomSelect<V extends string | number>({ options, value, onChan
               </div>
             ))}
           </div>
-        </div>
+        </div>,
+        document.body,
       )}
     </div>
   );

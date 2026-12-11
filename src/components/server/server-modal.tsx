@@ -28,7 +28,6 @@ export function ServerModal({ open, onOpenChange, onSave, server }: ServerModalP
     host: '',
     port: 27015,
     rcon_password: '',
-    country_code: 'RU'
   })
 
   useEffect(() => {
@@ -41,7 +40,6 @@ export function ServerModal({ open, onOpenChange, onSave, server }: ServerModalP
         host: '',
         port: 27015,
         rcon_password: '',
-        country_code: 'RU'
       })
     }
   }, [server, open])
@@ -105,17 +103,6 @@ export function ServerModal({ open, onOpenChange, onSave, server }: ServerModalP
               onChange={(e) => setFormData({ ...formData, rcon_password: e.target.value })}
               className="bg-white/5 border-border"
               required={!server}
-            />
-          </div>
-          <div className="space-y-2">
-            <Label htmlFor="country">{t('Код страны (флаг)', 'Country code (flag)')}</Label>
-            <Input
-              id="country"
-              placeholder="RU"
-              value={formData.country_code}
-              onChange={(e) => setFormData({ ...formData, country_code: e.target.value.toUpperCase() })}
-              className="bg-white/5 border-border"
-              maxLength={2}
             />
           </div>
           <DialogFooter className="pt-4">

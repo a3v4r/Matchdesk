@@ -1,7 +1,7 @@
 "use client";
 
 import React from 'react';
-import { ChevronLeft, ChevronRight, Globe, Info, Map as MapIcon, Network, Rocket, Settings2 } from 'lucide-react';
+import { ChevronLeft, ChevronRight, Info, Map as MapIcon, Network, Rocket, Settings2 } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { api } from '@/lib/api';
 import { db_helper, GameMode, Priority, ServerProfile } from '@/lib/db';
@@ -21,7 +21,6 @@ interface Form {
   maxPlayers: string;
   port: string;
   tvPort: string;
-  country_code: string;
   bindIp: string;
   map: string;
   workshopMap: string;
@@ -43,20 +42,6 @@ interface Form {
 
 const MAPS = STOCK_MAPS.map((m) => m.name);
 
-const REGIONS: { code: string; ru: string; en: string }[] = [
-  { code: 'RU', ru: 'Россия', en: 'Russia' },
-  { code: 'KZ', ru: 'Казахстан', en: 'Kazakhstan' },
-  { code: 'BY', ru: 'Беларусь', en: 'Belarus' },
-  { code: 'UA', ru: 'Украина', en: 'Ukraine' },
-  { code: 'DE', ru: 'Германия', en: 'Germany' },
-  { code: 'NL', ru: 'Нидерланды', en: 'Netherlands' },
-  { code: 'FI', ru: 'Финляндия', en: 'Finland' },
-  { code: 'PL', ru: 'Польша', en: 'Poland' },
-  { code: 'SE', ru: 'Швеция', en: 'Sweden' },
-  { code: 'TR', ru: 'Турция', en: 'Turkey' },
-  { code: 'US', ru: 'США', en: 'United States' },
-];
-
 const field = 'w-full bg-background/50 border border-gray-800 rounded-xl px-4 py-3 text-white focus:ring-2 focus:ring-primary focus:border-transparent outline-none transition-all placeholder:text-gray-600';
 
 // Next free pair of ports on this PC: 27015/27020, 27025/27030, ...
@@ -76,7 +61,6 @@ function newForm(servers: ServerProfile[], start?: number): Form {
     maxPlayers: '12',
     port: String(port),
     tvPort: String(tvPort),
-    country_code: 'RU',
     bindIp: '0.0.0.0',
     map: 'de_dust2',
     workshopMap: '',
@@ -104,7 +88,6 @@ function editForm(server: ServerProfile): Form {
     maxPlayers: String(m.maxPlayers),
     port: String(server.port),
     tvPort: String(m.tvPort),
-    country_code: server.country_code ?? '',
     bindIp: m.bindIp,
     map: m.map,
     workshopMap: m.workshopMap ?? '',
@@ -127,7 +110,7 @@ function editForm(server: ServerProfile): Form {
 
 // Three-step wizard. The panel writes the cfg and starts cs2.exe itself.
 export function CreateServerWizard({ server, servers, onDone }: CreateServerWizardProps) {
-  const { t, lang } = useT();
+  const { t } = useT();
   const editing = !!server?.managed;
   const [step, setStep] = React.useState(1);
   const [form, setForm] = React.useState<Form>(() => (editing ? editForm(server!) : newForm(servers)));
@@ -158,7 +141,6 @@ export function CreateServerWizard({ server, servers, onDone }: CreateServerWiza
         host: '127.0.0.1',
         port: Number(form.port),
         rcon_password: form.rcon_password,
-        country_code: form.country_code || undefined,
         managed: {
           tvPort: Number(form.tvPort),
           map: form.map.trim(),
@@ -199,7 +181,6 @@ export function CreateServerWizard({ server, servers, onDone }: CreateServerWiza
   const steps = [t('Основное', 'Details'), t('Карта', 'Map'), t('Дополнительно', 'Advanced')];
   const mapOptions = (MAPS.includes(form.map) ? MAPS : [form.map, ...MAPS]).map((m) => ({ value: m, label: m }));
   const ipOptions = ['0.0.0.0', ...interfaces].map((ip) => ({ value: ip, label: ip === '0.0.0.0' ? t('Все: 0.0.0.0', 'All: 0.0.0.0') : ip }));
-  const regionOptions = [{ value: '', label: t('Не указан', 'Not set') }, ...REGIONS.map((r) => ({ value: r.code, label: lang === 'ru' ? r.ru : r.en }))];
   const gameModes: { value: GameMode; label: string }[] = [
     { value: 'competitive', label: t('Соревновательный', 'Competitive') },
     { value: 'casual', label: t('Обычный', 'Casual') },
@@ -265,9 +246,6 @@ export function CreateServerWizard({ server, servers, onDone }: CreateServerWiza
                   </Field>
                   <Field id="tvPort" label={t('Порт GOTV', 'GOTV Port')}>
                     <input type="text" inputMode="numeric" className={field} {...input('tvPort')} />
-                  </Field>
-                  <Field id="region" label={t('Регион сервера', 'Server Region')}>
-                    <CustomSelect options={regionOptions} value={form.country_code} onChange={(v) => set('country_code', v)} icon={<Globe className="w-4 h-4" />} />
                   </Field>
                   <Field id="bindIp" label={t('IP сервера (bind)', 'Bind IP')}>
                     <div className="relative">
